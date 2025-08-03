@@ -1,11 +1,13 @@
 'use client';
-import { use, type ReactNode } from 'react';
-import { UserContext } from '@/state/UserContext';
+import { type ReactNode } from 'react';
+import { useUserStore } from '@/state/useUserStore';
 
 export function Main({ children}: {
   children: ReactNode;
 }) {
-  const { userName } = use(UserContext);
+  const userName = useUserStore(
+    (state) => state.userName,
+  );
   return (
     <main>
       <h1>Welcome</h1>
